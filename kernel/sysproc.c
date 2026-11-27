@@ -23,6 +23,13 @@ sys_getpid(void)
 }
 
 uint64
+sys_getppid(void)
+{
+  
+    return kgetppid();  // Parent PID bilgisini kernel fonksiyonu üzerinden alıyoruz
+}
+
+uint64
 sys_fork(void)
 {
   return kfork();

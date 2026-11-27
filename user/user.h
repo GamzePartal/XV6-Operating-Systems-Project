@@ -21,6 +21,7 @@ int mkdir(const char *);
 int chdir(const char *);
 int dup(int);
 int getpid(void);
+int getppid(void);  // Kullanıcı programlarının parent PID bilgisini almasını sağlıyor
 char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);

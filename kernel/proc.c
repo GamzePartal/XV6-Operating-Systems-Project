@@ -701,3 +701,31 @@ procdump(void)
     printk("\n");
   }
 }
+
+
+
+int
+kgetppid(void)
+{
+    // Şu anda çalışan process'in bilgilerini alıyoruz
+    struct proc *p = myproc();
+
+    // Parent bulunmuyorsa varsayılan olarak -1 döndürüyoruz
+    int ppid = -1;
+
+    // Parent bilgisi başka bir process tarafından değiştirilebilir
+    // Güvenli erişim sağlamak için kilidi alıyoruz
+    acquire(&wait_lock);
+
+    // Process'in parent'ı varsa onun PID değerini alıyoruz
+    if (p->parent != 0)
+    {
+        ppid = p->parent->pid;
+    }
+
+    // Bilgiyi okumayı tamamladığımız için kilidi bırakıyoruz
+    release(&wait_lock);
+
+    // Parent process'in PID değerini döndürüyoruz
+    return ppid;
+}

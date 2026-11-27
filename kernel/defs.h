@@ -79,6 +79,10 @@ void            panic(char*) __attribute__((noreturn));
 void            printkinit(void);
 
 // proc.c
+
+
+int kgetppid(void); // Parent process'in PID değerini döndüren kernel fonksiyonu.
+
 int             cpuid(void);
 void            kexit(int);
 int             kfork(void);
